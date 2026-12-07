@@ -2,9 +2,15 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import Placeholder from "./Placeholder";
+import ImageComponent from "@/components/ImageComponent";
 
 type Slide = { slug: string; title: string };
+
+const IMAGES = [
+  "/images/arch1.jpeg",
+  "/images/arch2.webp",
+  "/images/arch3.webp",
+];
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
@@ -55,7 +61,7 @@ export default function Hero({
     <section
       aria-roledescription="carousel"
       aria-label="Izbrani projekti"
-      className="relative -mx-4  h-dvh overflow-hidden sm:-mx-8"
+      className="relative -mx-4 h-dvh overflow-hidden sm:-mx-8"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -76,7 +82,8 @@ export default function Hero({
               i === index ? "opacity-100" : "opacity-0"
             }`}
           >
-            <Placeholder
+            <ImageComponent
+              src={`${IMAGES[i % IMAGES.length]}`}
               label={s.title}
               ratio="auto"
               className="h-full border-0"
@@ -85,7 +92,7 @@ export default function Hero({
         ))}
       </div>
 
-      <h1 className="pointer-events-none absolute z-20 bottom-16 left-4 right-4 text-4xl font-medium leading-tight tracking-tight text-white sm:left-8 sm:text-6xl">
+      <h1 className="pointer-events-none absolute right-4 bottom-16 left-4 z-20 text-4xl leading-tight font-medium tracking-tight text-white sm:left-8 sm:text-6xl">
         {title}
       </h1>
 

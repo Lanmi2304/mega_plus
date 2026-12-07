@@ -1,7 +1,19 @@
-export default function Prose({ paragraphs, children }: { paragraphs?: string[]; children?: React.ReactNode }) {
+export default function Prose({
+  paragraphs,
+  className,
+  children,
+}: {
+  paragraphs?: string[];
+  className?: string;
+  children?: React.ReactNode;
+}) {
   return (
-    <div className="max-w-[68ch] space-y-4 leading-relaxed">
-      {paragraphs?.map((t, i) => <p key={i}>{t}</p>)}
+    <div
+      className={`max-w-[68ch] space-y-4 leading-relaxed tracking-wide ${className || ""}`}
+    >
+      {paragraphs?.map((t, i) => (
+        <p key={i}>{t}</p>
+      ))}
       {children}
     </div>
   );

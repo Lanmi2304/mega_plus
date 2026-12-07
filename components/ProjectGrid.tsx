@@ -21,9 +21,7 @@ export default function ProjectGrid({
   label?: string;
 }) {
   if (projects.length === 0) {
-    return (
-      <p className="text-neutral-500">V tej kategoriji še ni projektov.</p>
-    );
+    return <p className="text-neutral-500">Nema dostupnih projekata.</p>;
   }
   return (
     <ul

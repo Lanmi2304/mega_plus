@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageTitle from "@/components/PageTitle";
-import Placeholder from "@/components/Placeholder";
+import ImageComponent from "@/components/ImageComponent";
 import Prose from "@/components/Prose";
 import ProjectFacts from "@/components/ProjectFacts";
 import ProjectGallery from "@/components/ProjectGallery";
@@ -34,14 +34,18 @@ export default async function ProjectPage({ params }: Props) {
   const prev = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length];
   const next = PROJECTS[(i + 1) % PROJECTS.length];
   return (
-    <article>
+    <article className="auto mx-0 mx-auto mt-40 max-w-7xl px-4 sm:px-8">
       <p className="mt-2">
         <Link href="/projekti" className="underline-offset-4 hover:underline">
           ← Projekti
         </Link>
       </p>
       <PageTitle>{pr.title}</PageTitle>
-      <Placeholder label={`${pr.title} – glavna fotografija`} ratio="16 / 9" />
+      <ImageComponent
+        src={`${pr.image?.src ?? ""}`}
+        label={`${pr.title} – glavna fotografija`}
+        className="bg-cover"
+      />
       <div className="mt-8">
         <Prose paragraphs={pr.description ?? ["Opis projekta bo dodan."]} />
       </div>

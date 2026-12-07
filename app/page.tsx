@@ -14,11 +14,6 @@ export default function Home() {
         interval={3000}
         title="Arhitekturni biro iz Ljubljane"
       />
-      {/* <p className="mt-8">
-        <Link href="/projekti" className="underline underline-offset-4">
-          Vsi projekti
-        </Link>
-      </p> */}
     </>
   );
 }

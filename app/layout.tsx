@@ -2,7 +2,14 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SkipLink from "@/components/SkipLink";
+import { Manrope } from "next/font/google";
 import "./globals.css";
+
+const manrope = Manrope({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-manrope",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://example.com"),
@@ -26,10 +33,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="sl">
-      <body className="flex min-h-dvh flex-col bg-paper font-sans text-ink antialiased dark:bg-paper-dark dark:text-ink-dark">
-        <SkipLink />
+      <body
+        className={`${manrope.className} + "flex bg-paper text-ink dark:bg-paper-dark dark:text-ink-dark" min-h-dvh flex-col font-sans antialiased`}
+      >
         <Header />
-        <main id="content" className="flex-1 px-4 sm:px-8 ">
+        <main id="content" className="flex-1 px-4 sm:px-8">
           {children}
         </main>
 
