@@ -1,5 +1,22 @@
 @import "tailwindcss";
 
+@theme {
+  /* 0.8s = pauza, 1.2s = trajanje otvaranja, 2s = njihov zbir */
+  --animate-intro-levo: intro-levo 1.2s cubic-bezier(0.76, 0, 0.24, 1) 0.8s forwards;
+  --animate-intro-desno: intro-desno 1.2s cubic-bezier(0.76, 0, 0.24, 1) 0.8s forwards;
+  --animate-intro-sakrij: intro-sakrij 0s linear 2s forwards;
+
+  @keyframes intro-levo {
+    to { transform: translateX(-101%); }
+  }
+  @keyframes intro-desno {
+    to { transform: translateX(34%); }
+  }
+  @keyframes intro-sakrij {
+    to { visibility: hidden; }
+  }
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
