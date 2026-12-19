@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import Logo from "@/components/Logo";
 
 export const metadata: Metadata = {
   title: "Projektanti",
@@ -18,12 +16,14 @@ const tim: { redovi: Red[]; slika?: string }[] = [
       { t: "br. lic. 300 1674 03" },
       { t: "br. lic. 301 1487 03" },
     ],
+    slika: "/images/projektant_3.jpg",
   },
   {
     redovi: [
       { t: "Olivera Nikolić d.i.a.", bold: true },
       { t: "br. lic. 200" },
     ],
+    slika: "/images/projektant_2.avif",
   },
   {
     redovi: [
@@ -31,6 +31,7 @@ const tim: { redovi: Red[]; slika?: string }[] = [
       { t: "br. lic. 300 J053 10" },
       { t: "br. lic. 07 152-458/13" },
     ],
+    slika: "/images/projektant_3.jpg",
   },
   {
     redovi: [
@@ -39,6 +40,7 @@ const tim: { redovi: Red[]; slika?: string }[] = [
       { t: "br. lic. 300 M857 13" },
       { t: "br. lic. 381 1272 14" },
     ],
+    slika: "/images/projektant_1.avif",
   },
   {
     redovi: [
@@ -46,30 +48,34 @@ const tim: { redovi: Red[]; slika?: string }[] = [
       { t: "d.i.a", bold: true },
       { t: "br. lic. 300 K889 12" },
     ],
+    slika: "/images/projektant_2.avif",
   },
   {
     redovi: [
       { t: "Novica Šaković", bold: true },
       { t: "arh. teh.", bold: true },
     ],
+    slika: "/images/projektant_3.jpg",
   },
   {
     redovi: [
       { t: "Bojana Novković", bold: true },
       { t: "mast. inž. arh.", bold: true },
     ],
+    slika: "/images/projektant_1.avif",
   },
   {
     redovi: [
       { t: "Bojana Despinić", bold: true },
       { t: "mast. inž. arh.", bold: true },
     ],
+    slika: "/images/projektant_2.avif",
   },
 ];
 
 export default function Projektanti() {
   return (
-    <main className="min-h-dvh bg-white px-[2.6vw] pt-4 pb-16 font-[Arial,Helvetica,sans-serif] text-[#1e367b]">
+    <main className="bg-white px-6 pt-4 font-[Arial,Helvetica,sans-serif] text-[#1e367b]">
       <h1 className="sr-only">Projektanti</h1>
 
       <div className="grid gap-x-[4.8vw] gap-y-12 lg:grid-cols-2">
@@ -87,7 +93,14 @@ export default function Projektanti() {
               />
               <div className="mt-2 text-sm leading-snug text-neutral-500">
                 {osoba.redovi.map((r) => (
-                  <p key={r.t} className={r.bold ? "font-bold" : undefined}>
+                  <p
+                    key={r.t}
+                    className={
+                      r.bold
+                        ? "leading-snug font-bold tracking-[0.15em]"
+                        : "leading-snug tracking-[0.15em]"
+                    }
+                  >
                     {r.t}
                   </p>
                 ))}
@@ -98,30 +111,32 @@ export default function Projektanti() {
 
         {/* Desna polovina: tekst poravnat uz dno, kao u nacrtu */}
         <section className="space-y-4 self-end text-sm leading-snug lg:text-justify lg:text-[clamp(0.8rem,1vw,1.25rem)]">
-          <p>
+          <p className="leading-snug tracking-[0.15em]">
             <strong>MEGAPLUS</strong> je građevinski arhitektonski projektni
             biro, osnovan u Beogradu 1991. godine.
           </p>
-          <p>
+          <p className="leading-snug tracking-[0.15em]">
             /&#8195; sa više od trideset godina iskustva u oblasti arhitekture,
             klijentima obezbeđujemo kompletnu uslugu na jednom mestu - od
             urbanističke analize i idejnog rešenja do upotrebne dozvole i
             završnog opremanja enterijera
           </p>
-          <p>
+          <p className="leading-snug tracking-[0.15em]">
             / tim inženera i stalnih saradnika uspešno odgovara na zahteve svih
             faza razvoja objekta, uz dokazanu praksu na više od 220 realizovanih
             projekata u Srbiji i inostranstvu.
           </p>
           <div className="text-left">
-            <p className="font-bold">/ OSNIVAČ:</p>
+            <p className="leading-snug font-bold tracking-[0.15em]">
+              / OSNIVAČ:
+            </p>
             <p>Dragan Nikolić</p>
           </div>
           <div className="text-left">
-            <p>
+            <p className="leading-snug tracking-[0.15em]">
               <strong>/ ZAPOSLENI</strong>:
             </p>
-            <p>
+            <p className="leading-snug tracking-[0.15em]">
               Ivan Nikolić, Jelena Krupež Nikolić, Novica Šaković, Jasmina
               Stevanović, Bojana Novković, Bojana Despinić
             </p>
