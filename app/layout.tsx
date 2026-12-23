@@ -47,7 +47,7 @@ export default function RootLayout({
   return (
     <html lang="sl">
       <body className={`${manrope.variable} font-sans`}>
-        <SkipLink />
+        {/* <SkipLink /> */}
         <IntroAnimation />
         <Header />
         {children}

@@ -46,12 +46,12 @@ export default function IntroAnimation() {
       {/* Svaki panel nosi svoju polovinu bele linije */}
       <div className="animate-intro-levo absolute inset-0 bg-[#1e367b] [clip-path:polygon(0_0,100%_0,67.73%_100%,0_100%)]">
         <Linija />
-        <div className="absolute inset-y-0 left-0 flex w-[84%] flex-col items-center justify-center gap-6">
+        {/* <div className="absolute inset-y-0 left-0 flex w-[84%] flex-col items-center justify-center gap-6">
           <Logo />
           <span className="pl-[0.2em] text-4xl font-bold tracking-[0.2em] text-white sm:text-6xl">
             MEGAPLUS
           </span>
-        </div>
+        </div> */}
       </div>
       <div className="animate-intro-desno absolute inset-0 bg-[#1e367b] [clip-path:polygon(100%_0,100%_100%,67.73%_100%)]">
         <Linija />

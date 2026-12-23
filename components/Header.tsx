@@ -18,7 +18,7 @@ export default function Header() {
     <header className="grid grid-cols-2 items-center gap-x-[4.8vw] gap-y-4 px-6 py-4 text-[#1e367b] lg:grid-cols-4">
       <Link
         href="/"
-        className="col-span-2 text-[6.4vw] leading-snug tracking-[0.25em]"
+        className="col-span-2 text-[6.4vw] leading-snug tracking-wide"
       >
         MEGAPLUS
       </Link>
@@ -29,7 +29,7 @@ export default function Header() {
             const aktivan =
               pathname === href || pathname.startsWith(`${href}/`);
             return (
-              <li key={href} className="leading-snug tracking-[0.2em]">
+              <li key={href} className="leading-snug tracking-wide">
                 <Link
                   href={href}
                   aria-current={aktivan ? "page" : undefined}

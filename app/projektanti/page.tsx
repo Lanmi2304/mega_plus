@@ -80,7 +80,7 @@ export default function Projektanti() {
 
       <div className="grid gap-x-[4.8vw] gap-y-12 lg:grid-cols-2">
         {/* Leva polovina: 4 kolone, kao 2 kolone Projekti mreže */}
-        <ul className="grid grid-cols-2 content-start gap-x-[2.2vw] gap-y-[5vw] md:grid-cols-4">
+        <ul className="grid grid-cols-2 content-start gap-4 md:grid-cols-4">
           {tim.map((osoba) => (
             <li key={osoba.redovi[0].t}>
               <div
@@ -97,8 +97,8 @@ export default function Projektanti() {
                     key={r.t}
                     className={
                       r.bold
-                        ? "leading-snug font-bold tracking-[0.15em]"
-                        : "leading-snug tracking-[0.15em]"
+                        ? "leading-snug font-bold tracking-wide"
+                        : "leading-snug tracking-wide"
                     }
                   >
                     {r.t}
@@ -111,32 +111,30 @@ export default function Projektanti() {
 
         {/* Desna polovina: tekst poravnat uz dno, kao u nacrtu */}
         <section className="space-y-4 self-end text-sm leading-snug lg:text-justify lg:text-[clamp(0.8rem,1vw,1.25rem)]">
-          <p className="leading-snug tracking-[0.15em]">
+          <p className="leading-snug tracking-wide">
             <strong>MEGAPLUS</strong> je građevinski arhitektonski projektni
             biro, osnovan u Beogradu 1991. godine.
           </p>
-          <p className="leading-snug tracking-[0.15em]">
+          <p className="leading-snug tracking-wide">
             /&#8195; sa više od trideset godina iskustva u oblasti arhitekture,
             klijentima obezbeđujemo kompletnu uslugu na jednom mestu - od
             urbanističke analize i idejnog rešenja do upotrebne dozvole i
             završnog opremanja enterijera
           </p>
-          <p className="leading-snug tracking-[0.15em]">
+          <p className="leading-snug tracking-wide">
             / tim inženera i stalnih saradnika uspešno odgovara na zahteve svih
             faza razvoja objekta, uz dokazanu praksu na više od 220 realizovanih
             projekata u Srbiji i inostranstvu.
           </p>
           <div className="text-left">
-            <p className="leading-snug font-bold tracking-[0.15em]">
-              / OSNIVAČ:
-            </p>
+            <p className="leading-snug font-bold tracking-wide">/ OSNIVAČ:</p>
             <p>Dragan Nikolić</p>
           </div>
           <div className="text-left">
-            <p className="leading-snug tracking-[0.15em]">
+            <p className="leading-snug tracking-wide">
               <strong>/ ZAPOSLENI</strong>:
             </p>
-            <p className="leading-snug tracking-[0.15em]">
+            <p className="leading-snug tracking-wide">
               Ivan Nikolić, Jelena Krupež Nikolić, Novica Šaković, Jasmina
               Stevanović, Bojana Novković, Bojana Despinić
             </p>

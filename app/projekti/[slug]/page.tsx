@@ -1,12 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import PageTitle from "@/components/PageTitle";
-import ImageComponent from "@/components/ImageComponent";
-import Prose from "@/components/Prose";
+import ProjectLayout from "@/components/ProjectPage";
 import ProjectFacts from "@/components/ProjectFacts";
-import ProjectGallery from "@/components/ProjectGallery";
-import ProjectPager from "@/components/ProjectPager";
 import { PROJECTS, bySlug, categoryLabel } from "@/lib/projects";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -31,27 +26,18 @@ export default async function ProjectPage({ params }: Props) {
   const pr = bySlug(slug);
   if (!pr) notFound();
   const i = PROJECTS.indexOf(pr);
-  const prev = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length];
   const next = PROJECTS[(i + 1) % PROJECTS.length];
+
   return (
-    <article className="auto mx-0 mx-auto mt-40 max-w-7xl px-4 sm:px-8">
-      <p className="mt-2">
-        <Link href="/projekti" className="underline-offset-4 hover:underline">
-          ← Projekti
-        </Link>
-      </p>
-      <PageTitle>{pr.title}</PageTitle>
-      <ImageComponent
-        src={`${pr.image?.src ?? ""}`}
-        label={`${pr.title} – glavna fotografija`}
-        className="bg-cover"
-      />
-      <div className="mt-8">
-        <Prose paragraphs={pr.description ?? ["Opis projekta bo dodan."]} />
-      </div>
-      <ProjectFacts project={pr} />
-      <ProjectGallery title={pr.title} />
-      <ProjectPager prev={prev} next={next} />
-    </article>
+    <ProjectLayout
+      title={pr.title}
+      description={pr.description}
+      facts={<ProjectFacts project={pr} />}
+      mainImage={
+        pr.images?.[0] ? { src: pr.images[0].src, alt: pr.title } : undefined
+      }
+      // sideImage i wideImage: dodati kad projekti dobiju dodatne slike
+      nextHref={`/projekti/${next.slug}`}
+    />
   );
 }

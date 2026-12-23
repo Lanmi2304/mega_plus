@@ -31,11 +31,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Archivo } from "next/font/google";
 import { CATEGORIES, PROJECTS } from "@/lib/projects";
 import Image from "next/image";
-
-const font = Archivo({ subsets: ["latin", "latin-ext"] });
 
 export const metadata: Metadata = {
   title: "Projekti",
@@ -58,7 +55,6 @@ const polja = [
   "lg:col-span-4",
   "lg:col-span-4",
 ];
-const nijanse = ["#aab4d0", "#97a3c4", "#c5cce0"];
 
 type Props = { searchParams: Promise<{ kategorija?: string }> };
 
@@ -66,9 +62,7 @@ export default function Projekti({ searchParams }: Props) {
   return (
     <Suspense
       fallback={
-        <div
-          className={`${font.className} min-h-screen px-6 text-[#1e367b] lg:px-[4vw]`}
-        >
+        <div className="min-h-screen px-6 text-[#1e367b] lg:px-[4vw]">
           <h1 className="text-5xl font-light tracking-tight lg:text-7xl">
             Projekti
           </h1>
@@ -93,7 +87,7 @@ async function Sadrzaj({ searchParams }: Props) {
   ];
 
   return (
-    <div className={`${font.className} px-6 pb-24 text-[#1e367b] lg:px-[4vw]`}>
+    <div className="px-6 pb-24 text-[#1e367b]">
       <header className="mb-12 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <h1 className="text-5xl font-light tracking-tight lg:text-7xl">
           Projekti

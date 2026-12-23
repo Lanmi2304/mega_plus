@@ -26,14 +26,14 @@ export default function HomeLayout() {
         />
       </div>
       <div className="mt-6 mb-6 md:mt-0 md:ml-20 md:w-1/2">
-        <h1 className="mb-4 text-2xl font-bold tracking-[0.2em] text-[#1E367B] md:text-5xl">
+        <h1 className="mb-4 text-2xl font-bold tracking-wide text-[#1E367B] md:text-5xl">
           Projektni Biro Megaplus D.O.O
         </h1>
-        <p className="text-sm leading-snug tracking-[0.2em] text-[#1E367B]/80 md:text-base">
+        <p className="text-sm leading-snug tracking-wide text-[#1E367B]/80 md:text-base">
           Lore ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
           tempor incididunt ut labore et dolore magna aliqua.
         </p>
-        <button className="mt-4 cursor-pointer rounded text-2xl tracking-[0.2em] text-[#1E367B] underline">
+        <button className="mt-4 cursor-pointer rounded text-2xl tracking-wide text-[#1E367B] underline">
           Pogledaj Projekte
         </button>
       </div>
