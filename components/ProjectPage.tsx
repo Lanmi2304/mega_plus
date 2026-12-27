@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import ProjectCarousel from "@/components/ProjectCarousel";
 
 type Img = { src?: string; alt?: string };
 
@@ -15,6 +16,8 @@ export type ProjectLayoutProps = {
   mainImage?: Img;
   /** Vertikalna slika desno (počinje niže) */
   sideImage?: Img;
+  /** Slike za carousel iznad desne slike */
+  gallery?: Img[];
   /** Panorama preko cele širine */
   wideImage?: Img;
   nextHref?: string;
@@ -68,15 +71,20 @@ export default function ProjectLayout({
   facts,
   mainImage,
   sideImage,
+  gallery,
   wideImage,
   nextHref,
 }: ProjectLayoutProps) {
+  // Bez slika prikazuje tri placeholdera
+  const slides = gallery?.length ? gallery : [{}, {}, {}];
+  console.log(123, gallery);
+
   return (
     <article className="mt-40 px-6 pb-24 text-[#1e367b]">
       <h1 className="sr-only">{title}</h1>
 
-      {/* Dve kolone, poravnate po dnu: desna slika zato počinje niže */}
-      <div className="grid gap-10 lg:grid-cols-2 lg:items-end lg:gap-x-[5.5vw]">
+      {/* Dve kolone jednake visine */}
+      <div className="grid gap-10 lg:grid-cols-2 lg:gap-x-[5.5vw]">
         {/* Leva kolona: glavna slika + podaci i opis */}
         <div>
           <Media
@@ -103,14 +111,19 @@ export default function ProjectLayout({
           </div>
         </div>
 
-        {/* Desna kolona */}
-        <Media
-          img={sideImage}
-          w={2000}
-          h={3000}
-          label="Slika 2"
-          sizes="(min-width: 1024px) 45vw, 100vw"
-        />
+        {/* Desna kolona: carousel popunjava prostor, slika ostaje poravnata po dnu */}
+        <div className="flex flex-col gap-10 lg:gap-[3vw]">
+          <div className="flex flex-col lg:min-h-[20vw] lg:flex-1">
+            <ProjectCarousel images={slides} />
+          </div>
+          <Media
+            img={sideImage}
+            w={2000}
+            h={3000}
+            label="Slika 2"
+            sizes="(min-width: 1024px) 45vw, 100vw"
+          />
+        </div>
       </div>
 
       {/* Panorama preko cele širine */}

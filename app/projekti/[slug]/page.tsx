@@ -36,6 +36,13 @@ export default async function ProjectPage({ params }: Props) {
       mainImage={
         pr.images?.[0] ? { src: pr.images[0].src, alt: pr.title } : undefined
       }
+      sideImage={
+        pr.images?.[1] ? { src: pr.images[1].src, alt: pr.title } : undefined
+      }
+      wideImage={
+        pr.images?.[2] ? { src: pr.images[2].src, alt: pr.title } : undefined
+      }
+      gallery={pr.gallery}
       // sideImage i wideImage: dodati kad projekti dobiju dodatne slike
       nextHref={`/projekti/${next.slug}`}
     />

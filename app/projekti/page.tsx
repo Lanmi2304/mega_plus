@@ -1,33 +1,3 @@
-// import type { Metadata } from "next";
-// import CategoryFilter from "@/components/CategoryFilter";
-// import PageTitle from "@/components/PageTitle";
-// import ProjectGrid from "@/components/ProjectGrid";
-// import { CATEGORIES, PROJECTS } from "@/lib/projects";
-
-// export const metadata: Metadata = {
-//   title: "Projekti",
-//   description: "Vsi projekti biroja po kategorijah.",
-// };
-
-// export default async function Projekti({
-//   searchParams,
-// }: {
-//   searchParams: Promise<{ kategorija?: string }>;
-// }) {
-//   const { kategorija } = await searchParams;
-//   const active = CATEGORIES.find((c) => c.slug === kategorija)?.slug;
-//   const list = active
-//     ? PROJECTS.filter((p) => p.category === active)
-//     : PROJECTS;
-//   return (
-//     <div className="mx-auto mt-40 max-w-7xl">
-//       <PageTitle>Projekti</PageTitle>
-//       <CategoryFilter active={active} />
-//       <ProjectGrid projects={list} showCategory />
-//     </div>
-//   );
-// }
-
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -38,23 +8,6 @@ export const metadata: Metadata = {
   title: "Projekti",
   description: "Svi projekti biroja po kategorijama.",
 };
-
-const projekti = [
-  { src: "/images/jove_ilica_naslovna.jpg", alt: "Slika 1" },
-  { src: "/images/kapetan_misina_naslovna.jpg", alt: "Slika 2" },
-  { src: "/images/kapetan_misina_2.jpg", alt: "Slika 3" },
-  { src: "/images/jove_ilica_2.jpg", alt: "Slika 4" },
-];
-// Šablon od 7 polja koji se ponavlja i popunjava 4 reda bez rupa
-const polja = [
-  "sm:col-span-2 lg:col-span-8 lg:row-span-2",
-  "lg:col-span-4",
-  "lg:col-span-4",
-  "lg:col-span-4 lg:row-span-2",
-  "sm:col-span-2 lg:col-span-8",
-  "lg:col-span-4",
-  "lg:col-span-4",
-];
 
 type Props = { searchParams: Promise<{ kategorija?: string }> };
 
@@ -110,18 +63,17 @@ async function Sadrzaj({ searchParams }: Props) {
         </nav>
       </header>
 
-      <ul className="grid grid-flow-dense auto-rows-[260px] grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:auto-rows-[clamp(220px,19vw,340px)] lg:grid-cols-12">
+      <ul className="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((p, i) => (
-          <li key={p.slug} className={polja[i % polja.length]}>
-            <Link
-              href={`/projekti/${p.slug}`}
-              className="group flex h-full flex-col"
-            >
-              {/* Placeholder: ovde kasnije ide <Image fill className="object-cover" /> */}
-              <div className="relative flex-1 overflow-hidden">
+          <li key={p.slug}>
+            <Link href={`/projekti/${p.slug}`} className="group flex flex-col">
+              <div className="relative aspect-[3/4] w-full overflow-hidden">
                 <Image
-                  src={projekti[i % projekti.length].src}
-                  alt={projekti[i % projekti.length].alt}
+                  src={
+                    p.images?.[i % (p.images?.length || 1)]?.src ||
+                    "PLACEHOLDER_IMAGE_URL"
+                  }
+                  alt={p.title}
                   fill
                   className="object-cover"
                 />
