@@ -20,7 +20,7 @@ export default function ProjectCarousel({ images }: { images: Img[] }) {
   };
 
   const arrow =
-    "p-2 text-[#919191] transition-colors hover:text-[#1e367b] focus-visible:text-[#1e367b]";
+    "p-2 text-[#919191] transition-colors hover:text-[#1e367b] cursor-pointer focus-visible:text-[#1e367b]";
 
   return (
     <section
