@@ -34,8 +34,10 @@ export default function RootLayout({
       <body className={`${manrope.variable} font-sans`}>
         {/* <SkipLink /> */}
         <IntroAnimation />
-        <Header />
-        {children}
+        <div className="mx-auto max-w-7xl">
+          <Header />
+          {children}
+        </div>
         {/* <Footer /> */}
       </body>
     </html>

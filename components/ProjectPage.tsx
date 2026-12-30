@@ -80,7 +80,7 @@ export default function ProjectLayout({
   console.log(123, gallery);
 
   return (
-    <article className="mt-40 px-6 pb-24 text-[#1e367b]">
+    <article className="px-6 text-[#1e367b]">
       <h1 className="sr-only">{title}</h1>
 
       {/* Dve kolone jednake visine */}
@@ -113,7 +113,7 @@ export default function ProjectLayout({
 
         {/* Desna kolona: carousel popunjava prostor, slika ostaje poravnata po dnu */}
         <div className="flex flex-col gap-10 lg:gap-[3vw]">
-          <div className="flex flex-col lg:min-h-[20vw] lg:flex-1">
+          <div className="flex max-h-150 flex-col lg:flex-1">
             <ProjectCarousel images={slides} />
           </div>
           <Media

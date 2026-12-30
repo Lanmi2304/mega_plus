@@ -42,9 +42,6 @@ async function Sadrzaj({ searchParams }: Props) {
   return (
     <div className="px-6 pb-24 text-[#1e367b]">
       <header className="mb-12 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-        <h1 className="text-5xl font-light tracking-tight lg:text-7xl">
-          Projekti
-        </h1>
         <nav aria-label="Kategorije">
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
             {filteri.map((f) => (
@@ -63,7 +60,7 @@ async function Sadrzaj({ searchParams }: Props) {
         </nav>
       </header>
 
-      <ul className="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
         {list.map((p, i) => (
           <li key={p.slug}>
             <Link href={`/projekti/${p.slug}`} className="group flex flex-col">

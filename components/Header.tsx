@@ -15,12 +15,20 @@ export default function Header() {
   const pathname = usePathname();
 
   return (
-    <header className="grid grid-cols-2 items-center gap-x-[4.8vw] gap-y-4 px-6 py-4 text-[#1e367b] lg:grid-cols-4">
-      <Link
-        href="/"
-        className="col-span-2 text-[6.4vw] leading-snug tracking-wide"
-      >
-        MEGAPLUS
+    <header className="grid grid-cols-2 items-center gap-x-[4.8vw] gap-y-4 bg-white px-4 py-4 text-[#1e367b] md:grid-cols-4">
+      <Link href="/" aria-label="MEGAPLUS" className="col-span-2">
+        <svg viewBox="0 0 500 76" className="block w-full" aria-hidden="true">
+          <text
+            x="0"
+            y="74"
+            fontSize="100"
+            textLength="500"
+            lengthAdjust="spacingAndGlyphs"
+            fill="currentColor"
+          >
+            MEGAPLUS
+          </text>
+        </svg>
       </Link>
 
       <nav aria-label="Glavna navigacija">
@@ -44,7 +52,7 @@ export default function Header() {
       </nav>
 
       <Link href="/" aria-label="Početna" className="justify-self-end">
-        <Logo className="w-28 lg:w-[15vw]" />
+        <Logo className="w-28 lg:w-44" />
       </Link>
     </header>
   );

@@ -8,34 +8,31 @@ const slides: Slide[] = [
   { src: "/images/kapetan_misina_naslovna.jpg", alt: "Projekat 4" },
 ];
 
-const links = [
-  { href: "/projektanti", label: "Projektanti" },
-  { href: "/projekti", label: "Projekti" },
-  { href: "/saradnja", label: "Saradnja" },
-  { href: "/kontakt", label: "Kontakt" },
-];
-
 export default function HomeLayout() {
   return (
-    <main className="flex flex-col items-end bg-white px-6 text-[#1E367B] md:flex-row">
-      <div className="h-[50vh] w-full md:h-[75vh] md:w-1/2">
+    <main className="grid grid-cols-1 gap-x-[4.8vw] gap-y-6 bg-white px-6 text-[#1E367B] md:grid-cols-2 md:items-end">
+      <div className="h-[50vh] min-w-0 md:h-[75vh]">
         <HomeCarousel
           slides={slides}
           interval={4000}
-          className="h-full w-full md:h-full"
+          className="h-full w-full"
         />
       </div>
-      <div className="mt-6 mb-6 md:mt-0 md:ml-20 md:w-1/2">
-        <h1 className="mb-4 text-2xl font-bold tracking-wide text-[#1E367B] md:text-5xl">
+
+      <div className="min-w-0">
+        <h1 className="mb-4 text-2xl font-bold tracking-wide md:text-5xl">
           Projektni Biro Megaplus D.O.O
         </h1>
         <p className="text-sm leading-snug tracking-wide text-[#1E367B]/80 md:text-base">
           Lore ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
           tempor incididunt ut labore et dolore magna aliqua.
         </p>
-        <button className="mt-4 cursor-pointer rounded text-2xl tracking-wide text-[#1E367B] underline">
+        <Link
+          href="/projekti"
+          className="mt-4 inline-block text-2xl tracking-wide underline"
+        >
           Pogledaj Projekte
-        </button>
+        </Link>
       </div>
     </main>
   );

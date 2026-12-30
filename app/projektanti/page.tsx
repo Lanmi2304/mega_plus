@@ -75,7 +75,7 @@ const tim: { redovi: Red[]; slika?: string }[] = [
 
 export default function Projektanti() {
   return (
-    <main className="bg-white px-6 pt-4 font-[Arial,Helvetica,sans-serif] text-[#1e367b]">
+    <main className="bg-white px-6 font-[Arial,Helvetica,sans-serif] text-[#1e367b]">
       <h1 className="sr-only">Projektanti</h1>
 
       <div className="grid gap-x-[4.8vw] gap-y-12 lg:grid-cols-2">
@@ -110,7 +110,7 @@ export default function Projektanti() {
         </ul>
 
         {/* Desna polovina: tekst poravnat uz dno, kao u nacrtu */}
-        <section className="space-y-4 self-end text-sm leading-snug lg:text-justify lg:text-[clamp(0.8rem,1vw,1.25rem)]">
+        <section className="mb-10 space-y-4 self-end text-sm leading-snug lg:text-justify lg:text-[clamp(0.8rem,1vw,1.25rem)]">
           <p className="leading-snug tracking-wide">
             <strong>MEGAPLUS</strong> je građevinski arhitektonski projektni
             biro, osnovan u Beogradu 1991. godine.
